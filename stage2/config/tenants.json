@@ -1,0 +1,19 @@
+{
+  "tenants": {
+    "gym-plius": {
+      "name": "Gym+ vadyba",
+      "clubs": [
+        "gym-vilnius-mokslininku-g-6a",
+        "gym-vilnius-gedimino-pr-9",
+        "gym-vilnius-ozo-g-18"
+      ]
+    },
+    "lemon-gym": {
+      "name": "Lemon Gym vadyba",
+      "clubs": [
+        "lemon-gym-vilnius-ozo-g-25",
+        "lemon-gym-vilnius-vienuolio-g-4"
+      ]
+    }
+  }
+}
