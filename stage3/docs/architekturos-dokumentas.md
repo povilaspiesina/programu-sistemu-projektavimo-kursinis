@@ -116,7 +116,7 @@ Bendras rezultatas: 10 iš 10 kriterijų pasiekta (vietinis paleidimas su Postgr
 
 ### AI panaudojimas
 
-AI naudojau projekto struktūrai, kodavimui ir auditui. Pasiūlymus vertinau ir galutinius sprendimus priėmiau pats.
+AI naudojau projekto struktūrai, kodavimui, dokumentacijai ir auditui. Pasiūlymus vertinau ir galutinius sprendimus priėmiau pats.
 
 | Įrankis ir užduotis | Kas sugeneruota ir panaudota | Ką atmetėte ar perrašėte ir kodėl | Kaip patikrinote |
 | --- | --- | --- | --- |
@@ -124,7 +124,8 @@ AI naudojau projekto struktūrai, kodavimui ir auditui. Pasiūlymus vertinau ir 
 | Claude Sonnet 5.5: kodavimas | Kodas ir atskirų klaidų pataisymai | Pats dalyvavau visame procese ir sprendžiau, kuriuos pakeitimus palikti | Tikrinau, ar kodas veikia ir ar nesikerta su testais bei kitomis klasėmis |
 | Claude Sonnet 5.5 (atskirai nuo kodavimo): programos auditas | Pastabos ir pakeitimų pasiūlymai, darbo tikslų ir atitikties užduočiai patikra | Ne visus pasiūlymus įgyvendinau, nes ne visi jie esminiai šiam etapui | Pasiūlymus vertinau ir sprendimus priėmiau pats pagal užduoties reikalavimus |
 | Sol 6.2: programos auditas | Pastabos ir pakeitimų pasiūlymai, darbo tikslų ir atitikties užduočiai patikra | Ne visus pasiūlymus įgyvendinau, nes ne visi jie esminiai šiam etapui | Pasiūlymus vertinau ir sprendimus priėmiau pats pagal užduoties reikalavimus |
-| Claude Opus 5.5: III etapo auditas ir dokumento redagavimas | Reikalavimų kontrolinis sąrašas, pastabos ir pasiūlymai. Taip pat padėjo suredaguoti šį skyrių | Kol kas neįgyvendinau apsaugos nuo lygiagrečių to paties atsiliepimo importų, 422 atsakymo vietoje 500 kai kuriai netinkamai įvesčiai ir prisijungimo bandymų ribojimo, nes nelaikau jų esminiais šiam etapui | Pasiūlymus vertinau pats. Audito metu paleisti 58 Python testai praėjo, kokybės bandymas davė 10/10 |
+| Claude Opus 5.5: III užduoties dokumentų generavimas (architektūros dokumentas ir README) | Padėjo sugeneruoti README (paleidimo, testų ir demonstravimo aprašymą) ir architektūros dokumentą, taip pat suredaguoti šį skyrių | Iš architektūros dokumento pašalinti teiginiai apie veikimą debesyje, nes diegimas ten neatliktas | Viską tikrinau pats |
+| Claude Opus 5.5: III etapo auditas | Reikalavimų kontrolinis sąrašas, pastabos ir pasiūlymai | Kol kas neįgyvendinau apsaugos nuo lygiagrečių to paties atsiliepimo importų, 422 atsakymo vietoje 500 kai kuriai netinkamai įvesčiai ir prisijungimo bandymų ribojimo, nes nelaikau jų esminiais šiam etapui | Pasiūlymus vertinau pats. Audito metu paleisti 58 Python testai praėjo, kokybės bandymas davė 10/10 |
 
 **AI kaip sistemos funkcija**  Sistema AI nenaudoja. Pagrindinio modulio sprendimai (įrašų priėmimas, sujungimas, aprėpties būsena) yra deterministinės taisyklės.
 
