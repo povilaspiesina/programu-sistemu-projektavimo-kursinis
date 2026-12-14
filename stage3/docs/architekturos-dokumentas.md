@@ -15,7 +15,7 @@ flowchart LR
         NR["Naršyklė<br/>valdymo skydelis"]
     end
     G["Google Maps"]
-    subgraph SRV["Debesis (Render) arba docker compose"]
+    subgraph SRV["Serveris (docker compose konteineriai)"]
         A["HTTP API<br/>api.py"]
         AU["Prisijungimas ir rolės<br/>auth.py"]
         S["ReviewSyncService<br/>pagrindinis modulis"]
@@ -82,7 +82,7 @@ Kodas – `gym_sync/integrity_check.py`. Tas pats scenarijus be tinklo vykdomas 
 | Klaidingas failas neprideda nė vieno įrašo | HTTP 422, klaida nurodo 6 eilutę, įrašų lieka 100 | Pasiekta, ten pat, 4 skyrius |
 | Maps rodo 100, nėra klaidos ir sutrumpintų tekstų → `complete`; nežinomas skaičius → `unverified`; registruota klaida → `error` | `complete`; `unverified, missing=None`; `error` | Pasiekta, ten pat, 1, 5 ir 6 skyriai |
 
-Bendras rezultatas: 10 iš 10 kriterijų pasiekta (vietinis paleidimas su PostgreSQL). Rezultatas sutampa su I etape nustatytu tikslu, tikslas ir atributas nekeisti. Debesyje tas pats bandymas paleidžiamas pakeitus `--base-url`.
+Bendras rezultatas: 10 iš 10 kriterijų pasiekta (vietinis paleidimas su PostgreSQL). Rezultatas sutampa su I etape nustatytu tikslu, tikslas ir atributas nekeisti. Bandymas debesyje neatliktas, nes sistema ten neįdiegta.
 
 ## SaaS veikimas ir paleidimas
 
@@ -104,7 +104,7 @@ Bendras rezultatas: 10 iš 10 kriterijų pasiekta (vietinis paleidimas su Postgr
 
 | I etapo planas | Galutinis sprendimas | Pakeitimo priežastis ir pasekmė |
 | --- | --- | --- |
-| Vietinė sistema, Electron darbalaukio programa; naudotojų paskyros ir debesijos serveris į apimtį neįeina | Hibridinis SaaS: skydelis, API, pagrindinis modulis ir PostgreSQL debesyje (arba konteineriuose), rinktuvas naudotojo kompiuteryje | III etapas reikalauja kelių klientų sistemos su prisijungimu. Rinktuvas liko vietoje, nes Google Maps atsiliepimus rodė tik matomoje naršyklėje su Google prisijungimu. Pasekmė: teisės tikrinamos vienoje vietoje (serveryje), o rinktuvas tapo API klientu |
+| Vietinė sistema, Electron darbalaukio programa; naudotojų paskyros ir debesijos serveris į apimtį neįeina | Hibridinis SaaS: skydelis, API, pagrindinis modulis ir PostgreSQL konteineriuose (`docker compose`), rinktuvas naudotojo kompiuteryje | III etapas reikalauja kelių klientų sistemos su prisijungimu. Rinktuvas liko vietoje, nes Google Maps atsiliepimus rodė tik matomoje naršyklėje su Google prisijungimu. Pasekmė: teisės tikrinamos vienoje vietoje (serveryje), o rinktuvas tapo API klientu |
 | Rinktuvas importuoja duomenis tiesiai į vietinę SQLite bazę | Rinktuvas siunčia CSV ir ataskaitą į `POST /api/sync` | Kliento izoliacija ir vientisumas turi būti užtikrinami serveryje. Rinktuve pakeista tik išsaugojimo vieta (`api_client.js`), rinkimo logika nepakito |
 | SQLite duomenų bazė | PostgreSQL veikimui, SQLite – II etapo CLI ir greitiems testams | Debesyje konteinerio diskas laikinas, o API turi būti be būsenos. Dėl II etape įvesto `ReviewRepository` protokolo `ReviewSyncService` nekeistas |
 | Filtravimo ir statistikos modulis su suvestinėmis | Skiltis „Analizė“ (rodikliai ir 4 grafikai) bei filtrai pagal miestą, klubą, žvaigždutes ir tekstą | Įgyvendinta kaip planuota. Filtrai veikia serveryje, todėl net filtras su svetimo kliento klubu grąžina tik savo kliento duomenis. CSV eksportas (filtruoti atsiliepimai ir klubų palyginimas) – `gym_sync/export.py` |
@@ -116,14 +116,16 @@ Bendras rezultatas: 10 iš 10 kriterijų pasiekta (vietinis paleidimas su Postgr
 
 ### AI panaudojimas
 
-[UŽPILDYTI PAČIAM: nurodykite įrankius, kuriuos naudojote kurdami III etapą, ką sugeneravote ir panaudojote, ką atmetėte ar perrašėte ir kaip patikrinote (pvz., automatiniai testai, `scripts/demo.py`, kokybės bandymas, rankinė kodo peržiūra).]
+AI naudojau projekto struktūrai, kodavimui ir auditui. Pasiūlymus vertinau ir galutinius sprendimus priėmiau pats.
 
 | Įrankis ir užduotis | Kas sugeneruota ir panaudota | Ką atmetėte ar perrašėte ir kodėl | Kaip patikrinote |
 | --- | --- | --- | --- |
-| [Įrankis, užduotis] | [Pasiūlymas ir panaudota dalis] | [Ką nusprendėte ir kodėl?] | [Bandymas ar peržiūra ir rezultatas] |
+| Claude Opus 5.5: architektūros pasiūlymas ir projekto struktūra | Pasiūlymai, kaip sujungti sistemas ir modulius bei kaip juos įgyvendinti, ir sugeneruota bendra projekto struktūra. Panaudota labai panaši arba identiška struktūra, kokia buvo pasiūlyta | Esminių struktūros dalių neatmečiau, nes pasiūlymas tiko projektui | Pats peržiūrėjau struktūrą ir tikrinau ją derindamas (debug) kūrimo eigoje |
+| Claude Sonnet 5.5: kodavimas | Kodas ir atskirų klaidų pataisymai | Pats dalyvavau visame procese ir sprendžiau, kuriuos pakeitimus palikti | Tikrinau, ar kodas veikia ir ar nesikerta su testais bei kitomis klasėmis |
+| Claude Sonnet 5.5 (atskirai nuo kodavimo), Sol 6.2 ir Claude Opus 5.5: programos auditas ir atitikties užduočiai patikra | Pastabos, pakeitimų pasiūlymai, darbo tikslų ir užduoties reikalavimų patikra. Claude Opus 5.5 taip pat padėjo suredaguoti šį skyrių | Dalies pasiūlymų kol kas neįgyvendinau, nes nelaikau jų esminiais šiam etapui: pvz., apsaugos nuo lygiagrečių to paties atsiliepimo importų, 422 atsakymo vietoje 500 kai kuriai netinkamai įvesčiai ir prisijungimo bandymų ribojimo | Pasiūlymus vertinau pats pagal užduoties reikalavimus. Audito metu paleisti 58 Python testai praėjo, kokybės bandymas davė 10/10 |
 
 **AI kaip sistemos funkcija**  Sistema AI nenaudoja. Pagrindinio modulio sprendimai (įrašų priėmimas, sujungimas, aprėpties būsena) yra deterministinės taisyklės.
 
-## Papildomų balų įrodymai
+## Diegimas debesyje
 
-**Diegimas debesyje** – [UŽPILDYTI PO DIEGIMO: serviso adresas `https://<pavadinimas>.onrender.com`.] Debesyje veikia visos pagrindiniam scenarijui reikalingos dalys: skydelis, API su pagrindiniu moduliu ir valdoma PostgreSQL, aprašytos [`render.yaml`](../../render.yaml). Demonstruojama: prisijungimas skydelyje debesies adresu, rinktuvo vietoje paleidimas su `GYM_SYNC_API_URL=<debesies adresas>` ir duomenų atsiradimas skydelyje, `python3 scripts/demo.py --base-url <debesies adresas>` (rolės, izoliacija, nustatymas) ir `python3 -m gym_sync.integrity_check --base-url <debesies adresas>`. Pakartotinis diegimas: `git push` į `main` automatiškai perdiegia servisą (Render stebi `stage3/**`); rankiniu būdu – **Manual Deploy → Deploy latest commit**; iš nulio – **New → Blueprint** su tuo pačiu `render.yaml`. Žingsniai – [README](../README.md#diegimas-debesyje-render).
+Diegimas debesyje neatliktas, todėl į papildomus balus už jį nepretenduoju. Sistema veikia vietoje konteineriuose. Repozitorijoje yra tik paruošta, bet neišbandyta Render konfigūracija [`render.yaml`](../../render.yaml).
