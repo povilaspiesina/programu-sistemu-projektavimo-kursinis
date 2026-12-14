@@ -1,0 +1,81 @@
+{
+  "tenants": {
+    "gym-plius": {
+      "name": "Gym+ vadyba",
+      "clubs": [
+        "gym-vilnius-mokslininku-g-6a",
+        "gym-vilnius-konstitucijos-pr-7a-1",
+        "gym-vilnius-oziaruciu-g-3",
+        "gym-vilnius-dariaus-ir-gireno-g-2",
+        "gym-vilnius-gedimino-pr-9",
+        "gym-vilnius-kalvariju-g-88",
+        "gym-vilnius-ozo-g-18",
+        "gym-vilnius-pavilnioniu-g-55",
+        "gym-vilnius-priegliaus-g-1",
+        "gym-vilnius-savanoriu-pr-1",
+        "gym-vilnius-saltoniskiu-g-9",
+        "gym-vilnius-ukmerges-g-256",
+        "gym-vilnius-virsuliskiu-g-40",
+        "gym-vilnius-vytauto-pociuno-g-8",
+        "gym-vilnius-zemaites-g-22",
+        "gym-vilnius-zirmunu-g-68a",
+        "gym-kaunas-europos-pr-70",
+        "gym-kaunas-savanoriu-pr-194",
+        "gym-kaunas-lyderystes-g-8",
+        "gym-kaunas-baltu-pr-49f",
+        "gym-kaunas-pramones-pr-25",
+        "gym-kaunas-islandijos-pl-32",
+        "gym-kaunas-v-kreves-pr-13",
+        "gym-klaipeda-taikos-pr-139",
+        "gym-klaipeda-bangu-g-2",
+        "gym-klaipeda-h-manto-g-21",
+        "gym-klaipeda-taikos-pr-61",
+        "gym-klaipeda-vingio-g-31",
+        "gym-klaipeda-taikos-pr-64",
+        "gym-panevezys-smelynes-g-85-k1",
+        "gym-panevezys-klaipedos-g-143a",
+        "gym-panevezys-ukmerges-g-18",
+        "gym-siauliai-vairo-g-2",
+        "gym-siauliai-gardino-g-3",
+        "gym-siauliai-gumbines-g-33c",
+        "gym-marijampole-v-kudirkos-g-47a",
+        "gym-mazeikiai-m-dauksos-g-26",
+        "gym-alytus-jazminu-g-3",
+        "gym-kedainiai-j-basanaviciaus-g-80",
+        "gym-palanga-taikos-g-68a",
+        "gym-telsiai-geliu-g-2"
+      ]
+    },
+    "lemon-gym": {
+      "name": "Lemon Gym vadyba",
+      "clubs": [
+        "lemon-gym-vilnius-sauletekio-al-17",
+        "lemon-gym-didzioji-riese-moletu-g-13",
+        "lemon-gym-vilnius-zalgirio-g-92",
+        "lemon-gym-vilnius-ozo-g-25",
+        "lemon-gym-vilnius-ukmerges-g-221",
+        "lemon-gym-vilnius-l-asanaviciutes-g-15",
+        "lemon-gym-vilnius-naugarduko-g-55a",
+        "lemon-gym-vilnius-vienuolio-g-4",
+        "lemon-gym-vilnius-vyduno-g-2",
+        "lemon-gym-vilnius-konstitucijos-pr-7a",
+        "lemon-gym-vilnius-p-luksio-g-34",
+        "lemon-gym-vilnius-antakalnio-g-37",
+        "lemon-gym-vilnius-ateities-g-31b",
+        "lemon-gym-vilnius-perkunkiemio-g-4",
+        "lemon-gym-kaunas-raudondvario-pl-169b",
+        "lemon-gym-kaunas-pramones-pr-16",
+        "lemon-gym-kaunas-baltu-pr-16",
+        "lemon-gym-kaunas-karaliaus-mindaugo-pr-50",
+        "lemon-gym-kaunas-savanoriu-pr-168",
+        "lemon-gym-siauliai-aido-g-8"
+      ]
+    },
+    "bandymai": {
+      "name": "Kokybės bandymų klientas",
+      "clubs": [
+        "bandymo-klubas"
+      ]
+    }
+  }
+}

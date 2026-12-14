@@ -1,0 +1,9 @@
+{
+  "users": [
+    {"username": "gym-vadovas", "tenant": "gym-plius", "role": "manager"},
+    {"username": "gym-analitikas", "tenant": "gym-plius", "role": "analyst"},
+    {"username": "lemon-vadovas", "tenant": "lemon-gym", "role": "manager"},
+    {"username": "lemon-analitikas", "tenant": "lemon-gym", "role": "analyst"},
+    {"username": "bandymu-vadovas", "tenant": "bandymai", "role": "manager"}
+  ]
+}

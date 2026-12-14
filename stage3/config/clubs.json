@@ -1,0 +1,314 @@
+{
+ "clubs": {
+  "gym-vilnius-mokslininku-g-6a": {
+   "name": "Mokslininkų",
+   "address": "Mokslininkų g. 6A",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-konstitucijos-pr-7a-1": {
+   "name": "PC Europa",
+   "address": "Konstitucijos pr. 7A-1",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-oziaruciu-g-3": {
+   "name": "Urban Hub Vilnius",
+   "address": "Ožiarūčių g. 3",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-dariaus-ir-gireno-g-2": {
+   "name": "Dariaus ir Girėno",
+   "address": "Dariaus ir Girėno g. 2",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-gedimino-pr-9": {
+   "name": "Gedimino",
+   "address": "Gedimino pr. 9",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-kalvariju-g-88": {
+   "name": "Kalvarijų",
+   "address": "Kalvarijų g. 88",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-ozo-g-18": {
+   "name": "Ozo",
+   "address": "Ozo g. 18",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-pavilnioniu-g-55": {
+   "name": "Pavilnionių",
+   "address": "Pavilnionių g. 55",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-priegliaus-g-1": {
+   "name": "Priegliaus",
+   "address": "Priegliaus g. 1",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-savanoriu-pr-1": {
+   "name": "Savanorių Vilnius",
+   "address": "Savanorių pr. 1",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-saltoniskiu-g-9": {
+   "name": "Saltoniškių",
+   "address": "Saltoniškių g. 9",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-ukmerges-g-256": {
+   "name": "Ukmergės",
+   "address": "Ukmergės g. 256",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-virsuliskiu-g-40": {
+   "name": "Viršuliškių",
+   "address": "Viršuliškių g. 40",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-vytauto-pociuno-g-8": {
+   "name": "Vytauto Pociūno",
+   "address": "Vytauto Pociūno g. 8",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-zemaites-g-22": {
+   "name": "Žemaitės",
+   "address": "Žemaitės g. 22",
+   "city": "Vilnius"
+  },
+  "gym-vilnius-zirmunu-g-68a": {
+   "name": "Žirmūnų",
+   "address": "Žirmūnų g. 68A",
+   "city": "Vilnius"
+  },
+  "gym-kaunas-europos-pr-70": {
+   "name": "Europos",
+   "address": "Europos pr. 70",
+   "city": "Kaunas"
+  },
+  "gym-kaunas-savanoriu-pr-194": {
+   "name": "Savanorių Kaunas",
+   "address": "Savanorių pr. 194",
+   "city": "Kaunas"
+  },
+  "gym-kaunas-lyderystes-g-8": {
+   "name": "Lyderystės",
+   "address": "Lyderystės g. 8",
+   "city": "Kaunas"
+  },
+  "gym-kaunas-baltu-pr-49f": {
+   "name": "Baltų",
+   "address": "Baltų pr. 49F",
+   "city": "Kaunas"
+  },
+  "gym-kaunas-pramones-pr-25": {
+   "name": "Pramonės",
+   "address": "Pramonės pr. 25",
+   "city": "Kaunas"
+  },
+  "gym-kaunas-islandijos-pl-32": {
+   "name": "Islandijos",
+   "address": "Islandijos pl. 32",
+   "city": "Kaunas"
+  },
+  "gym-kaunas-v-kreves-pr-13": {
+   "name": "V. Krėvės",
+   "address": "V. Krėvės pr. 13",
+   "city": "Kaunas"
+  },
+  "gym-klaipeda-taikos-pr-139": {
+   "name": "Taikos 139",
+   "address": "Taikos pr. 139",
+   "city": "Klaipėda"
+  },
+  "gym-klaipeda-bangu-g-2": {
+   "name": "Bangų",
+   "address": "Bangų g. 2",
+   "city": "Klaipėda"
+  },
+  "gym-klaipeda-h-manto-g-21": {
+   "name": "H. Manto",
+   "address": "H. Manto g. 21",
+   "city": "Klaipėda"
+  },
+  "gym-klaipeda-taikos-pr-61": {
+   "name": "Akropolis Klaipėda",
+   "address": "Taikos pr. 61",
+   "city": "Klaipėda"
+  },
+  "gym-klaipeda-vingio-g-31": {
+   "name": "Vingio",
+   "address": "Vingio g. 31",
+   "city": "Klaipėda"
+  },
+  "gym-klaipeda-taikos-pr-64": {
+   "name": "Arena Klaipėda",
+   "address": "Taikos pr. 64",
+   "city": "Klaipėda"
+  },
+  "gym-panevezys-smelynes-g-85-k1": {
+   "name": "Smėlynės",
+   "address": "Smėlynės g. 85 K1",
+   "city": "Panevėžys"
+  },
+  "gym-panevezys-klaipedos-g-143a": {
+   "name": "Klaipėdos",
+   "address": "Klaipėdos g. 143A",
+   "city": "Panevėžys"
+  },
+  "gym-panevezys-ukmerges-g-18": {
+   "name": "Ukmergės Panevėžys",
+   "address": "Ukmergės g. 18",
+   "city": "Panevėžys"
+  },
+  "gym-siauliai-vairo-g-2": {
+   "name": "Vairo",
+   "address": "Vairo g. 2",
+   "city": "Šiauliai"
+  },
+  "gym-siauliai-gardino-g-3": {
+   "name": "Gardino",
+   "address": "Gardino g. 3",
+   "city": "Šiauliai"
+  },
+  "gym-siauliai-gumbines-g-33c": {
+   "name": "Gumbinės",
+   "address": "Gumbinės g. 33C",
+   "city": "Šiauliai"
+  },
+  "gym-marijampole-v-kudirkos-g-47a": {
+   "name": "V. Kudirkos",
+   "address": "V. Kudirkos g. 47A",
+   "city": "Marijampolė"
+  },
+  "gym-mazeikiai-m-dauksos-g-26": {
+   "name": "M. Daukšos",
+   "address": "M. Daukšos g. 26",
+   "city": "Mažeikiai"
+  },
+  "gym-alytus-jazminu-g-3": {
+   "name": "Jazminų",
+   "address": "Jazminų g. 3",
+   "city": "Alytus"
+  },
+  "gym-kedainiai-j-basanaviciaus-g-80": {
+   "name": "J. Basanavičiaus",
+   "address": "J. Basanavičiaus g. 80",
+   "city": "Kėdainiai"
+  },
+  "gym-palanga-taikos-g-68a": {
+   "name": "Taikos Palanga",
+   "address": "Taikos g. 68A",
+   "city": "Palanga"
+  },
+  "gym-telsiai-geliu-g-2": {
+   "name": "Gėlių",
+   "address": "Gėlių g. 2",
+   "city": "Telšiai"
+  },
+  "lemon-gym-vilnius-sauletekio-al-17": {
+   "name": "Saulėtekis",
+   "address": "Saulėtekio al. 17",
+   "city": "Vilnius"
+  },
+  "lemon-gym-didzioji-riese-moletu-g-13": {
+   "name": "Riešė",
+   "address": "Molėtų g. 13",
+   "city": "Didžioji Riešė"
+  },
+  "lemon-gym-vilnius-zalgirio-g-92": {
+   "name": "Vilniaus Žalgiris",
+   "address": "Žalgirio g. 92",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-ozo-g-25": {
+   "name": "Vilniaus Akropolis",
+   "address": "Ozo g. 25",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-ukmerges-g-221": {
+   "name": "Pikas",
+   "address": "Ukmergės g. 221",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-l-asanaviciutes-g-15": {
+   "name": "Asanavičiūtė",
+   "address": "L. Asanavičiūtės g. 15",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-naugarduko-g-55a": {
+   "name": "Skraja",
+   "address": "Naugarduko g. 55A",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-vienuolio-g-4": {
+   "name": "Vienuolis",
+   "address": "Vienuolio g. 4",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-vyduno-g-2": {
+   "name": "Pilaitė",
+   "address": "Vydūno g. 2",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-konstitucijos-pr-7a": {
+   "name": "Europa",
+   "address": "Konstitucijos pr. 7A",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-p-luksio-g-34": {
+   "name": "Banginis",
+   "address": "P. Lukšio g. 34",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-antakalnio-g-37": {
+   "name": "Antakalnis",
+   "address": "Antakalnio g. 37",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-ateities-g-31b": {
+   "name": "Ateities",
+   "address": "Ateities g. 31B",
+   "city": "Vilnius"
+  },
+  "lemon-gym-vilnius-perkunkiemio-g-4": {
+   "name": "Perkūnkiemis",
+   "address": "Perkūnkiemio g. 4",
+   "city": "Vilnius"
+  },
+  "lemon-gym-kaunas-raudondvario-pl-169b": {
+   "name": "Raudondvaris",
+   "address": "Raudondvario pl. 169B",
+   "city": "Kaunas"
+  },
+  "lemon-gym-kaunas-pramones-pr-16": {
+   "name": "Urmas",
+   "address": "Pramonės pr. 16",
+   "city": "Kaunas"
+  },
+  "lemon-gym-kaunas-baltu-pr-16": {
+   "name": "Šilainiai",
+   "address": "Baltų pr. 16",
+   "city": "Kaunas"
+  },
+  "lemon-gym-kaunas-karaliaus-mindaugo-pr-50": {
+   "name": "Kauno Žalgirio arena",
+   "address": "Karaliaus Mindaugo pr. 50",
+   "city": "Kaunas"
+  },
+  "lemon-gym-kaunas-savanoriu-pr-168": {
+   "name": "Savanoriai",
+   "address": "Savanorių pr. 168",
+   "city": "Kaunas"
+  },
+  "lemon-gym-siauliai-aido-g-8": {
+   "name": "Šiaulių Akropolis",
+   "address": "Aido g. 8",
+   "city": "Šiauliai"
+  },
+  "bandymo-klubas": {
+   "name": "Bandymų klubas",
+   "address": "",
+   "city": "Bandymai"
+  }
+ }
+}

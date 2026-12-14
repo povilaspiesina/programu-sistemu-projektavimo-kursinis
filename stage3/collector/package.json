@@ -1,0 +1,16 @@
+{
+  "name": "gym-reviews-collector",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Vietinis Google Maps atsiliepimų rinktuvas, siunčiantis duomenis į SaaS API",
+  "scripts": {
+    "login": "node maps_scraper.js login",
+    "test": "node --test test_*.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sporto klubų atsiliepimai</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <h1>Sporto klubų atsiliepimai</h1>
+      <p class="muted">Prisijunkite savo tinklo paskyra.</p>
+      <label>Naudotojo vardas <input name="username" autocomplete="username" required></label>
+      <label>Slaptažodis <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Prisijungti</button>
+      <p class="message error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app-view" hidden>
+    <header class="page-header">
+      <div>
+        <h1><img id="tenant-logo" alt="" hidden> <span id="tenant-name"></span></h1>
+        <p><span id="user-name"></span> · <span id="user-role"></span></p>
+      </div>
+      <nav aria-label="Skydelio skyriai">
+        <button type="button" data-view="coverage" class="nav-active">Aprėptis</button>
+        <button type="button" data-view="analytics">Analizė</button>
+        <button type="button" data-view="reviews">Atsiliepimai</button>
+        <button type="button" data-view="upload" data-manager-only>Įkėlimas</button>
+        <button type="button" data-view="settings" data-manager-only>Nustatymai</button>
+        <button type="button" id="logout">Atsijungti</button>
+      </nav>
+    </header>
+    <main>
+      <p class="message" id="global-message" role="status"></p>
+
+      <section id="coverage-view" class="view">
+        <div class="section-head"><div><h2>Duomenų aprėptis</h2><p>Kiek atsiliepimų išsaugota, palyginti su Google Maps rodomu skaičiumi.</p></div>
+          <div class="toolbar">
+            <label>Miestas <select id="coverage-city" data-city-select><option value="">Visi miestai</option></select></label>
+            <label>Būsena <select id="coverage-status"><option value="">Visos</option><option>complete</option><option>partial</option><option>unverified</option><option>error</option></select></label>
+            <label class="inline"><input type="checkbox" id="only-with-data" checked> Tik klubai su duomenimis</label>
+          </div></div>
+        <div class="state-counts" id="state-counts"></div>
+        <p class="muted" id="tolerance-note"></p>
+        <section class="card"><div class="table-wrap"><table>
+          <thead><tr><th>Klubas</th><th>Miestas</th><th>Būsena</th><th>Archyve</th><th>Maps</th><th>Trūksta</th><th>Sutrumpinti</th><th></th></tr></thead>
+          <tbody id="coverage-table"></tbody>
+        </table></div></section>
+      </section>
+
+      <section id="analytics-view" class="view" hidden>
+        <div class="section-head"><div><h2>Analizė</h2><p>Išsaugotų atsiliepimų suvestinė. Datos dažnai apytikslės (Maps rodo „prieš 2 mėnesius“), todėl laikotarpis skaičiuojamas mėnesiais.</p></div>
+          <div class="toolbar"><label>Miestas <select id="analytics-city" data-city-select><option value="">Visi miestai</option></select></label>
+            <button type="button" class="link-button" id="export-clubs">Eksportuoti klubų palyginimą CSV</button></div></div>
+        <div class="kpis" id="analytics-kpis"></div>
+        <div class="chart-grid">
+          <section class="card"><h3>Įvertinimų pasiskirstymas</h3><div id="chart-ratings" class="chart"></div></section>
+          <section class="card"><h3>Atsiliepimai per mėnesį (24 mėn.)</h3><div id="chart-months" class="chart"></div><p class="muted">Maps senesnius atsiliepimus rodo „prieš metus“, todėl jie sukrenta į vieną mėnesį. Šuolis rodo datų tikslumo ribą, o ne tikrą atsiliepimų antplūdį.</p></section>
+          <section class="card"><h3>Atsiliepimai pagal miestą</h3><div id="chart-cities" class="chart"></div></section>
+          <section class="card"><h3>Vidutinis įvertinimas pagal klubą</h3><div id="chart-clubs" class="chart"></div></section>
+        </div>
+        <section class="card"><h3>Klubų lentelė</h3><div class="table-wrap"><table>
+          <thead><tr><th>Klubas</th><th>Miestas</th><th>Atsiliepimų</th><th>Vidurkis</th><th>Su atsakymu</th><th></th></tr></thead>
+          <tbody id="analytics-table"></tbody></table></div></section>
+      </section>
+
+      <section id="reviews-view" class="view" hidden>
+        <div class="section-head"><div><h2>Atsiliepimai</h2><p>Išsaugoti atsiliepimai ir savininko atsakymai, naujausi viršuje.</p></div>
+          <button type="button" class="link-button" id="export-reviews">Eksportuoti CSV (visi pagal filtrus)</button></div>
+        <form id="review-filters" class="card filters">
+          <label>Miestas <select id="review-city" data-city-select><option value="">Visi miestai</option></select></label>
+          <label>Klubas <select id="review-club"><option value="">Visi klubai</option></select></label>
+          <label>Žvaigždutės <select id="review-rating"><option value="">Visos</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+          <label>Tekstas <input id="review-text" placeholder="Ieškoti komentare ar atsakyme"></label>
+        </form>
+        <p class="muted" id="review-count"></p>
+        <div id="review-list"></div>
+      </section>
+
+      <section id="upload-view" class="view" hidden>
+        <div class="section-head"><div><h2>Rinkimo duomenų įkėlimas</h2><p>Rinktuvas siunčia duomenis automatiškai. Čia galima įkelti CSV ir rinkimo ataskaitą rankiniu būdu.</p></div></div>
+        <form id="upload-form" class="card form-grid">
+          <label>Atsiliepimų CSV <input type="file" id="upload-csv" accept=".csv,text/csv" required></label>
+          <label>Rinkimo ataskaita JSON (nebūtina) <input type="file" id="upload-report" accept=".json,application/json"></label>
+          <button class="primary" type="submit">Įkelti</button>
+        </form>
+        <p class="message" id="upload-result" role="status"></p>
+        <section class="card" id="upload-coverage-card" hidden><h3>Paliestų klubų aprėptis</h3><div class="table-wrap"><table>
+          <thead><tr><th>Klubas</th><th>Miestas</th><th>Būsena</th><th>Archyve</th><th>Maps</th><th>Trūksta</th><th>Sutrumpinti</th></tr></thead>
+          <tbody id="upload-coverage"></tbody></table></div></section>
+      </section>
+
+      <section id="settings-view" class="view" hidden>
+        <div class="section-head"><div><h2>Kliento nustatymai</h2><p>Nustatymai galioja tik jūsų tinklui ir nekeičia kitų klientų rezultatų.</p></div></div>
+        <form id="settings-form" class="card form-grid">
+          <label>Leidžiamas trūkstamų atsiliepimų skaičius, kad aprėptis būtų „complete“
+            <input type="number" id="complete-tolerance" min="0" max="1000" step="1" required></label>
+          <p class="muted">0 reiškia I etapo taisyklę: būsena „complete“ tik kai išsaugoti visi Maps rodomi atsiliepimai. Sutrumpinti tekstai, nežinomas Maps skaičius ar rinkimo klaida pilnos aprėpties neleidžia niekada.</p>
+          <button class="primary" type="submit">Išsaugoti</button>
+        </form>
+        <p class="message" id="settings-result" role="status"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
